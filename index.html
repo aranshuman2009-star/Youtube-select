@@ -1,24 +1,111 @@
+
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#090914"><link rel="manifest" href="manifest.json">
-<title>YouTube Select</title><link rel="stylesheet" href="style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090914">
+<link rel="manifest" href="manifest.json">
+<title>YouTube Select</title>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header><div class="brand"><span class="logo">▶</span><div><b>YouTube Select</b><small>Watch what you choose.</small></div></div><button id="settingsBtn" class="iconbtn" aria-label="Settings">⚙</button></header>
+
+<header>
+  <div class="brand">
+    <span class="logo">▶</span>
+    <div>
+      <b>YouTube Select</b>
+      <small>Watch what you choose.</small>
+    </div>
+  </div>
+  <button id="settingsBtn" class="iconbtn" aria-label="Settings">⚙</button>
+</header>
+
 <main>
-<section id="setupNotice" class="notice hidden"></section>
-<nav class="tabs"><button class="tab active" data-tab="videos">Videos</button><button class="tab" data-tab="shorts">Shorts</button><button class="tab" data-tab="live">Live</button><button class="tab" data-tab="channels">Channels</button></nav>
-<section id="toolbar"><input id="search" placeholder="Search approved channels…" autocomplete="off"><button id="refresh">↻</button></section>
-<section id="content"><div class="empty">Add approved channels in <b>Channels</b> to get started.</div></section>
+  <section id="setupNotice" class="notice hidden"></section>
+
+  <nav class="tabs">
+    <button class="tab active" data-tab="videos">Videos</button>
+    <button class="tab" data-tab="shorts">Shorts</button>
+    <button class="tab" data-tab="live">Live</button>
+    <button class="tab" data-tab="channels">Channels</button>
+  </nav>
+
+  <section id="toolbar">
+    <input id="search"
+      placeholder="Search titles or description keywords…"
+      autocomplete="off">
+    <button id="refresh" aria-label="Search">⌕</button>
+  </section>
+
+  <section id="scopeBar">
+    <label for="channelScope">Search in:</label>
+    <select id="channelScope">
+      <option value="all">All approved channels</option>
+    </select>
+  </section>
+
+  <section id="content">
+    <div class="empty">
+      Add approved channels in Channels to get started.
+    </div>
+  </section>
+
+  <button id="loadMore" class="primary hidden" type="button">
+    Load More
+  </button>
 </main>
-<div id="playerModal" class="modal hidden"><div class="playerHead"><button id="closePlayer">← Back</button><span id="playingTitle"></span></div><div class="playerFrame"><iframe id="player" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div><p class="playerHint">Playback is provided by YouTube. Some videos may disable embedding.</p></div>
-<div id="settingsModal" class="modal hidden"><div class="sheet"><div class="sheetHead"><h2>Settings</h2><button id="closeSettings">✕</button></div>
-<label>YouTube Data API key</label><input id="apiKey" type="password" placeholder="Paste your API key">
-<p class="hint">A Google Cloud YouTube Data API v3 key is required to load channel videos and livestreams. Restrict the key to your deployed website and YouTube Data API v3.</p>
-<button id="saveSettings" class="primary">Save settings</button>
-<hr><p class="hint">Your channel allowlist and settings are stored locally on this device.</p></div></div>
-<footer>Only content sourced from your approved channel list is shown here.</footer>
+
+<div id="playerModal" class="modal hidden">
+  <div class="playerHead">
+    <button id="closePlayer">← Back</button>
+    <span id="playingTitle"></span>
+  </div>
+  <div class="playerFrame">
+    <iframe id="player"
+      allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+      allowfullscreen
+      referrerpolicy="strict-origin-when-cross-origin">
+    </iframe>
+  </div>
+  <p class="playerHint">
+    Playback is provided by YouTube. Some videos may disable embedding.
+  </p>
+</div>
+
+<div id="settingsModal" class="modal hidden">
+  <div class="sheet">
+    <div class="sheetHead">
+      <h2>Settings</h2>
+      <button id="closeSettings">✕</button>
+    </div>
+
+    <label>YouTube Data API key</label>
+    <input id="apiKey" type="password"
+      placeholder="Paste your API key">
+
+    <p class="hint">
+      A Google Cloud YouTube Data API v3 key is required.
+      Restrict it to your website and YouTube Data API v3.
+    </p>
+
+    <button id="saveSettings" class="primary">
+      Save settings
+    </button>
+
+    <hr>
+
+    <p class="hint">
+      Your approved channels and settings are stored locally.
+    </p>
+  </div>
+</div>
+
+<footer>
+  Only content from your approved channels is shown here.
+</footer>
+
 <script src="app.js"></script>
-</body></html>
+</body>
+</html>
