@@ -1,0 +1,10 @@
+{
+  "name": "YouTube Select",
+  "short_name": "YT Select",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#090914",
+  "theme_color": "#090914",
+  "description": "A YouTube feed limited to channels you approve.",
+  "icons": []
+}
