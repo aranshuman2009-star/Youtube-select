@@ -82,6 +82,5 @@ $('#search').oninput=()=>{
 };
 $('#search').onkeydown=e=>{
   if(e.key==='Enter')searchApprovedVideos();
-};
 if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
 if(!state.key)notice('First, add your YouTube Data API key using ⚙ Settings.');if(state.channels.length)loadFeed();else render();
